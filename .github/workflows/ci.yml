@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [ { cc: gcc, cxx: g++ }, { cc: clang, cxx: clang++ } ]
+    
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install Poetry
+      uses: snok/install-poetry@v1
+      with:
+        version: latest
+        virtualenvs-create: true
+        virtualenvs-in-project: true
+
+    - name: Install Conan
+      run: |
+        pip install conan
+        conan profile detect --force
+
+    - name: Install C++ dependencies with Conan
+      run: |
+        conan install . --build=missing -s build_type=Release -c tools.system.package_manager:mode=install
+
+    - name: Configure CMake
+      env:
+        CC: ${{ matrix.compiler.cc }}
+        CXX: ${{ matrix.compiler.cxx }}
+      run: |
+        cmake --preset conan-release -DCMAKE_BUILD_TYPE=Release
+
+    - name: Build
+      run: |
+        cmake --build --preset conan-release
+
+    - name: Run Tests
+      run: |
+        ctest --preset conan-release --output-on-failure

@@ -1,0 +1,4 @@
+Checks: '-*,clang-diagnostic-*,g++-compat-*,modernize-*,performance-*,readability-*'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'include/naval/.*'
+FormatStyle: file

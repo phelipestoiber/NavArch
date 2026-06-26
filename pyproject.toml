@@ -1,0 +1,20 @@
+[project]
+name = "navarch"
+version = "0.01.00"
+description = "Ecossistema de Engenharia Naval"
+authors = [
+    {name = "Phelipe Stoiber"}
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pytest>=8.0.0"
+]
+requires-python = ">=3.11"
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,59 @@
+# Compiladores e Builds
+build/
+bin/
+lib/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakePresets.json
+!CMakePresets.json # Se quiser versionar, mas CMakeUserPresets.json deve ser ignorado
+CMakeUserPresets.json
+_deps/
+*.cmake
+
+# Conan
+.conan/
+conanbuildinfo.txt
+conaninfo.txt
+conanfile.txt.user
+conan-build/
+conan-dependencies/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+dist/
+build/
+*.egg-info/
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+*.userOSscct
+*.sln
+*.vcxproj
+*.filters
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Docs do projeto (não ignorar, manter controle)
+!Docs/
